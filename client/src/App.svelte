@@ -1,21 +1,14 @@
 <script>
-  import { Router, Route, Link } from "svelte-routing";
+  import { Router, Route } from "svelte-routing";
   import Login from "./pages/Login/Login.svelte";
+  import Congrats from "./pages/Congrats/Congrats.svelte";
 
   const url = "";
 </script>
 
 <Router {url}>
-  <nav>
-    <Link to="/">Home</Link>
-    <Link to="/login">Login</Link>
-  </nav>
-
   <div>
-    <Route path="/">
-      <h1>Home</h1>
-    </Route>
-
-    <Route path="/login">Login</Route>
+    <Route path="/"><Login /></Route>
+    <Route path="/congrats"><Congrats /></Route>
   </div>
 </Router>
