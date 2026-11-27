@@ -1,0 +1,33 @@
+import "dotenv/config";
+import express from 'express';
+import cors from 'cors';
+import session from "express-session";
+import authRouter from './routers/authRouter.js';
+
+const app = express();
+
+app.use(express.json());
+
+app.use(
+    cors({
+        origin: "http://localhost5173",
+        credentials: true,
+    }),
+);
+
+app.use(
+    session({
+        secret: process.env.SESSION_SECRET,
+        resave: false,
+        saveUninitialized: false,
+        cookie: { secure: false },
+    }),
+);
+
+app.use(authRouter);
+
+const PORT = process.env.PORT || 8080;
+
+app.listen(PORT, () => {
+    console.log("Server is running on port", PORT);
+});
