@@ -52,4 +52,24 @@ router.post("/api/auth/login", async (req, res) => {
     res.send({ data: user });
 })
 
+function isLoggedIn(req, res, next) {
+    if (req.session.userId) {
+        next();
+    } else {
+        res.status(401).send({ errorMessage: "You need to be logged in" });
+    }
+}
+
+router.get("/api/auth/dashboard", isLoggedIn, (req, res) => {
+    const user = db.prepare("SELECT id, email FROM users WHERE id =?;").get(req.session.userId);
+
+    res.send({ data: user });
+});
+
+router.post("/api/auth/logout", (req, res) => {
+    req.session.destroy(() => {
+        res.send({ data: "Logged out" });
+    });
+});
+
 export default router;
