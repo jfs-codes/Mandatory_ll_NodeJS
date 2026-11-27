@@ -19,7 +19,9 @@ router.post("/api/auth/signup", async (req, res) => {
         return res.status(400).send({ errorMessage: "Email is already registered" });
     }
 
-    db.prepare("INSERT INTO users (email, password_hash) VALUES (?, ?);").run(email, password);
+    const passwordHash = await bcrypt.hash(password, saltRounds);
+
+    db.prepare("INSERT INTO users (email, password_hash) VALUES (?, ?);").run(email, passwordHash);
 
     res.send({ data: {email} });
 });
