@@ -28,7 +28,7 @@
     <label for="signup-email">E-mail</label>
     <input type="email" id="signup-email" placeholder="john@email.com" bind:value={email} />
 
-    <label for="signup-password">E-mail</label>
+    <label for="signup-password">Password</label>
     <input type="password" id="signup-password" placeholder="********" bind:value={password} />
 
     <button class="auth-button">Sign up</button>
