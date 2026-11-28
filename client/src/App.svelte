@@ -8,7 +8,7 @@
 </script>
 
 <Router {url}>
-  <Toaster />
+  <Toaster position="bottom-right"/>
 
   <div>
     <Route path="/"><Login /></Route>
