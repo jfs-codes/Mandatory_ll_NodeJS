@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import bcrypt from 'bcrypt';
 import db from "../database/connection.js";
+import { sendWelcomeEmail } from '../util/emailUtil.js';
 
 const router = Router();
 
@@ -22,6 +23,12 @@ router.post("/api/auth/signup", async (req, res) => {
     const passwordHash = await bcrypt.hash(password, saltRounds);
 
     db.prepare("INSERT INTO users (email, password_hash) VALUES (?, ?);").run(email, passwordHash);
+
+    try {
+        await sendWelcomeEmail(email);
+    } catch (error) {
+        console.log(error);
+    }
 
     res.send({ data: {email} });
 });
