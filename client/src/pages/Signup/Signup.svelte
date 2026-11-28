@@ -1,28 +1,39 @@
 <script>
-  import { navigate, Link } from "svelte-routing";
   import toast from "svelte-french-toast";
   import { fetchPost } from "../../util/fetch.js";
+
+  const { onFlip, onSignedUp } = $props();
 
   let email = $state("");
   let password = $state("");
 
-  async function signup() {
+  async function signup(event) {
+    event.preventDefault();
+
     const result = await fetchPost("/api/auth/signup", { email, password });
 
     if (result.data) {
       toast.success("Account created successfully");
-      navigate("/");
+      onSignedUp();
     } else {
       toast.error(result.errorMessage);
     }
   }
 </script>
 
-<h1>Sign up</h1>
+<form onsubmit={signup}>
+  <h2>Sign up</h2>
 
-<input type="email" placeholder="john@email.com" bind:value={email} />
-<input type="password" placeholder="********" bind:value={password} />
+  <fieldset>
+    <label for="signup-email">E-mail</label>
+    <input type="email" id="signup-email" placeholder="john@email.com" bind:value={email} />
 
-<button onclick={signup}>Sign up</button>
+    <label for="signup-password">E-mail</label>
+    <input type="password" id="signup-password" placeholder="********" bind:value={password} />
 
-<p>Already have an account? <Link to="/">Log in</Link></p>
+    <button class="auth-button">Sign up</button>
+
+  </fieldset>
+
+  <button type="button" class="flip-button" onclick={onFlip}>Already have an account? Log in</button>
+</form>
