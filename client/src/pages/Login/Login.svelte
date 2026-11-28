@@ -1,19 +1,20 @@
 <script>
   import { navigate } from "svelte-routing";
-    import { fetchPost } from "../../util/fetch.js";
+  import toast from "svelte-french-toast";
+  import { fetchPost } from "../../util/fetch.js";
 
-    let email = $state("");
-    let password = $state("");
+  let email = $state("");
+  let password = $state("");
 
-    async function login() {
-        const result = await fetchPost("/api/auth/login", { email, password });
+  async function login() {
+    const result = await fetchPost("/api/auth/login", { email, password });
 
-        if (result.data) {
-            navigate("/congrats");
-        } else {
-            console.log(result.error);
-        }
+    if (result.data) {
+      navigate("/congrats");
+    } else {
+      toast.error(result.errorMessage);
     }
+  }
 </script>
 
 <h1>Login</h1>
