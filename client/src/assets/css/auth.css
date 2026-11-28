@@ -45,18 +45,6 @@
     padding: 0.3rem;
 }
 
-.auth-button {
-    background-color: aliceblue;
-    border: 0.1rem solid steelblue;
-    border-radius: 0.5rem;
-    padding: 0.6rem;
-    cursor: pointer;
-}
-
-.auth-button:hover {
-    background-color: steelblue;
-}
-
 .flip-button {
     background: none;
     border: none;

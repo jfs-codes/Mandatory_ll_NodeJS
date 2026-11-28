@@ -1,6 +1,7 @@
 <script>
     import { onMount } from 'svelte';
     import { navigate } from 'svelte-routing';
+    import confetti from 'canvas-confetti';
     import { fetchGet, fetchPost } from '../../util/fetch.js';
 
     let { isLoggedIn } = $state(false);
@@ -10,6 +11,7 @@
 
         if (result.data) {
             isLoggedIn = true;
+            confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 }});
         } else {
             navigate("/");
         }
@@ -23,5 +25,5 @@
 
 {#if isLoggedIn}
     <h1>Congrats, you logged in!</h1>
-    <button onclick={logout}>Sign out</button>
+    <button class="button" onclick={logout}>Sign out</button>
 {/if}

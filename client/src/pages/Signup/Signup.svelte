@@ -31,7 +31,7 @@
     <label for="signup-password">Password</label>
     <input type="password" id="signup-password" placeholder="********" bind:value={password} />
 
-    <button class="auth-button">Sign up</button>
+    <button class="button">Sign up</button>
 
   </fieldset>
 
