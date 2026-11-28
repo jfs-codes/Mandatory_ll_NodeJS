@@ -4,7 +4,7 @@ import db from "../database/connection.js";
 
 const router = Router();
 
-const saltRounds = 14;
+const saltRounds = 10;
 
 router.post("/api/auth/signup", async (req, res) => {
     const { email, password } = req.body;
