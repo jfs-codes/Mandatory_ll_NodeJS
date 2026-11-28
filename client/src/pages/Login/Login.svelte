@@ -1,5 +1,5 @@
 <script>
-  import { navigate } from "svelte-routing";
+  import { navigate, Link } from "svelte-routing";
   import toast from "svelte-french-toast";
   import { fetchPost } from "../../util/fetch.js";
 
@@ -23,3 +23,5 @@
 <input type="password" placeholder="********" bind:value={password} />
 
 <button onclick={login}>Login</button>
+
+<p>Create a new account? <Link to="/signup">Sign up</Link></p>
