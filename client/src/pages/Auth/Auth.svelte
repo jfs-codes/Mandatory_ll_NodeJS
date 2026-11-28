@@ -1,5 +1,5 @@
 <script>
-  import "./auth.css";
+  import "../../assets/css/auth.css";
   import Login from "../Login/Login.svelte";
   import Signup from "../Signup/Signup.svelte";
 
