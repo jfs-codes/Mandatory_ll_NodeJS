@@ -2,7 +2,7 @@
   import toast from "svelte-french-toast";
   import { fetchPost } from "../../util/fetch.js";
 
-  const { onFlip, onSignedUp } = $props();
+  const { onFlip } = $props();
 
   let email = $state("");
   let password = $state("");
@@ -14,7 +14,7 @@
 
     if (result.data) {
       toast.success("Account created successfully");
-      onSignedUp();
+      onFlip();
     } else {
       toast.error(result.errorMessage);
     }

@@ -8,14 +8,13 @@ export async function fetchGet(endpoint) {
 }
 
 export async function fetchPost(endpoint, body) {
-
-    const response = await fetch(BASE_URL + endpoint, {
-        method: "POST",
-        credentials: "include",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify(body)
-    });
-    return await response.json();
+  const response = await fetch(BASE_URL + endpoint, {
+    method: "POST",
+    credentials: "include",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(body),
+  });
+  return await response.json();
 }

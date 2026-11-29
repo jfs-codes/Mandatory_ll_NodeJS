@@ -13,10 +13,7 @@
     </div>
 
     <div class="auth-side auth-side-signup" inert={!flipped}>
-      <Signup
-        onFlip={() => (flipped = false)}
-        onSignedUp={() => (flipped = false)}
-      />
+      <Signup onFlip={() => (flipped = false)} />
     </div>
   </div>
 </div>
