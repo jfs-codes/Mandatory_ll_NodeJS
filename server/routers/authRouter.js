@@ -1,82 +1,97 @@
-import { Router } from 'express';
-import bcrypt from 'bcrypt';
+import { Router } from "express";
+import bcrypt from "bcrypt";
 import db from "../database/connection.js";
-import { sendWelcomeEmail } from '../util/emailUtil.js';
+import { sendWelcomeEmail } from "../util/emailUtil.js";
 
 const router = Router();
 
 const saltRounds = 10;
 
 router.post("/api/auth/signup", async (req, res) => {
-    const { email, password } = req.body;
+  const { email, password } = req.body;
 
-    if (!email || !password) {
-        return res.status(400).send({ errorMessage: "You must enter both e-mail and password" });   
-    }
+  if (!email || !password) {
+    return res
+      .status(400)
+      .send({ errorMessage: "You must enter both e-mail and password" });
+  }
 
-    const exisitingUser = db.prepare("SELECT * FROM users WHERE email = ?;").get(email);
+  const exisitingUser = db
+    .prepare("SELECT * FROM users WHERE email = ?;")
+    .get(email);
 
-    if(exisitingUser) {
-        return res.status(400).send({ errorMessage: "Email is already registered" });
-    }
+  if (exisitingUser) {
+    return res
+      .status(400)
+      .send({ errorMessage: "Email is already registered" });
+  }
 
-    const passwordHash = await bcrypt.hash(password, saltRounds);
+  const passwordHash = await bcrypt.hash(password, saltRounds);
 
-    db.prepare("INSERT INTO users (email, password_hash) VALUES (?, ?);").run(email, passwordHash);
+  db.prepare("INSERT INTO users (email, password_hash) VALUES (?, ?);").run(
+    email,
+    passwordHash,
+  );
 
-    try {
-        await sendWelcomeEmail(email);
-    } catch (error) {
-        console.log(error);
-    }
+  try {
+    await sendWelcomeEmail(email);
+  } catch (error) {
+    console.log(error);
+  }
 
-    res.send({ data: {email} });
+  res.send({ data: { email } });
 });
 
 router.post("/api/auth/login", async (req, res) => {
-    const { email, password } = req.body;
+  const { email, password } = req.body;
 
-    if (!email || !password) {
-        return res.status(400).send({ errorMessage: "You must enter both e-mail and password" });   
-    }
+  if (!email || !password) {
+    return res
+      .status(400)
+      .send({ errorMessage: "You must enter both e-mail and password" });
+  }
 
-    const user = db.prepare("SELECT * FROM users WHERE email = ?;").get(email);
+  const user = db.prepare("SELECT * FROM users WHERE email = ?;").get(email);
 
-    if (!user) {
-        return res.status(401).send({ errorMessage: "No account found with that e-mail" });
-    }
+  if (!user) {
+    return res
+      .status(401)
+      .send({ errorMessage: "No account found with that e-mail" });
+  }
 
-    const isSamePassword = await bcrypt.compare(password, user.password_hash);
+  const isSamePassword = await bcrypt.compare(password, user.password_hash);
 
-    if (!isSamePassword) {
-        return res.status(401).send({ errorMessage: "Wrong password" });
-    }
+  if (!isSamePassword) {
+    return res.status(401).send({ errorMessage: "Wrong password" });
+  }
 
-    req.session.userId = user.id;
+  req.session.userId = user.id;
 
-    delete user.password_hash;
+  delete user.password_hash;
 
-    res.send({ data: user });
-})
+  res.send({ data: user });
+});
 
 function isLoggedIn(req, res, next) {
-    if (req.session.userId) {
-        next();
-    } else {
-        res.status(401).send({ errorMessage: "You need to be logged in" });
-    }
+  if (req.session.userId) {
+    next();
+  } else {
+    res.status(401).send({ errorMessage: "You need to be logged in" });
+  }
 }
 
 router.get("/api/auth/dashboard", isLoggedIn, (req, res) => {
-    const user = db.prepare("SELECT id, email FROM users WHERE id =?;").get(req.session.userId);
+  const user = db
+    .prepare("SELECT id, email FROM users WHERE id =?;")
+    .get(req.session.userId);
 
-    res.send({ data: user });
+  res.send({ data: user });
 });
 
 router.post("/api/auth/logout", (req, res) => {
-    req.session.destroy(() => {
-        res.send({ data: "Logged out" });
-    });
+  req.session.destroy(() => {
+    res.send({ data: "Logged out" });
+  });
 });
 
 export default router;
