@@ -1,6 +1,7 @@
 import { Router } from "express";
 import bcrypt from "bcrypt";
 import db from "../database/connection.js";
+import { isLoggedIn } from "../middleware/authMiddleware.js";
 import { sendWelcomeEmail } from "../util/emailUtil.js";
 
 const router = Router();
@@ -71,14 +72,6 @@ router.post("/api/auth/login", async (req, res) => {
 
   res.send({ data: user });
 });
-
-function isLoggedIn(req, res, next) {
-  if (req.session.userId) {
-    next();
-  } else {
-    res.status(401).send({ errorMessage: "You need to be logged in" });
-  }
-}
 
 router.get("/api/auth/dashboard", isLoggedIn, (req, res) => {
   const user = db
