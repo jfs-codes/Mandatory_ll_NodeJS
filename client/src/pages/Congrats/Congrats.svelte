@@ -4,14 +4,14 @@
     import confetti from 'canvas-confetti';
     import { fetchGet, fetchPost } from '../../util/fetch.js';
 
-    let { isLoggedIn } = $state(false);
+    let isLoggedIn = $state(false);
 
     onMount(async () => {
         const result = await fetchGet("/api/auth/dashboard");
 
         if (result.data) {
             isLoggedIn = true;
-            confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 }});
+            confetti({ particleCount: 700, spread: 100, origin: { y: 0.7 }});
         } else {
             navigate("/");
         }
