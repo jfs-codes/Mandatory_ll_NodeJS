@@ -17,7 +17,7 @@ export async function sendWelcomeEmail(email) {
     from: '"Auth Project - Mandatory II" <noreply@example.com>',
     to: email,
     subject: "Welcome!",
-    text: "<b>Congrats on signing up!<b> <p>Your account has been created<p>",
+    text: "Congrats on signing up! Your account has been created",
   });
 
   console.log("Preview URL: %s", nodemailer.getTestMessageUrl(info));
