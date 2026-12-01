@@ -8,6 +8,14 @@ const router = Router();
 
 const saltRounds = 10;
 
+router.get("/api/auth/dashboard", isLoggedIn, (req, res) => {
+  const user = db
+    .prepare("SELECT id, email FROM users WHERE id =?;")
+    .get(req.session.userId);
+
+  res.send({ data: user });
+});
+
 router.post("/api/auth/signup", async (req, res) => {
   const { email, password } = req.body;
 
@@ -69,14 +77,6 @@ router.post("/api/auth/login", async (req, res) => {
   req.session.userId = user.id;
 
   delete user.password_hash;
-
-  res.send({ data: user });
-});
-
-router.get("/api/auth/dashboard", isLoggedIn, (req, res) => {
-  const user = db
-    .prepare("SELECT id, email FROM users WHERE id =?;")
-    .get(req.session.userId);
 
   res.send({ data: user });
 });
